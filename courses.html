@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Courses | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px var(--shadow);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .course-code {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .course-lecturer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .course-body {
+            padding: 20px;
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .course-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .course-progress {
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+
+        .progress {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .semester-filter {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .upcoming-deadlines {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .deadline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .deadline-item:last-child {
+            border-bottom: none;
+        }
+
+        .deadline-info h4 {
+            color: var(--text);
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .deadline-meta {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .deadline-date {
+            background: var(--accent);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="ClassIQ" class="logo-img">
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">University library</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="resources.html">Resources</a>
+            <a href="courses.html" class="active">Courses</a>
+            <a href="library.html">Library</a>
+            <a href="calendar.html">Calendar</a>
+            <a href="campus-life.html">Campus Life</a>
+            <a href="announcements.html">Announcements</a>
+        </div>
+        
+        <div class="header-options">
+            <div class="theme-toggle">
+                <i class="fas fa-sun light-icon"></i>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fas fa-moon dark-icon"></i>
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-avatar">BS</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Brighton Presley Sinazongwe</h2>
+                <p>ICT • 3rd Year</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="courses.html" class="nav-item active">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="assignments.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="past-papers.html" class="nav-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Past Papers</span>
+                </a>
+                <a href="lecture-notes.html" class="nav-item">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Lecture Notes</span>
+                </a>
+                <a href="recommended-books.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Recommended Books</span>
+                </a>
+                <a href="class-schedule.html" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Class Schedule</span>
+                </a>
+                <a href="grades.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Grades & Results</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>My Courses</h1>
+                    <p>Manage and access all your enrolled courses</p>
+                </div>
+                <div>
+                    <a href="#" class="view-all">
+                        <i class="fas fa-plus"></i> Enroll in Course
+                    </a>
+                </div>
+            </div>
+
+            <!-- Upcoming Deadlines -->
+            <div class="upcoming-deadlines">
+                <h3 style="color: var(--accent); margin-bottom: 15px;">
+                    <i class="fas fa-exclamation-circle"></i> Upcoming Deadlines
+                </h3>
+                <div class="deadline-item">
+                    <div class="deadline-info">
+                        <h4>Web Development Project Submission</h4>
+                        <div class="deadline-meta">ICT 305 • Mr. Mugala</div>
+                    </div>
+                    <div class="deadline-date">Due: Dec 18</div>
+                </div>
+                <div class="deadline-item">
+                    <div class="deadline-info">
+                        <h4>Mathematics Assignment 4</h4>
+                        <div class="deadline-meta">MATH 201 • Dr. Johnson</div>
+                    </div>
+                    <div class="deadline-date">Due: Dec 20</div>
+                </div>
+            </div>
+
+            <div class="semester-filter">
+                <div class="filter-btn active">All Courses</div>
+                <div class="filter-btn">Current Semester</div>
+                <div class="filter-btn">Previous Semesters</div>
+                <div class="filter-btn">Core Courses</div>
+                <div class="filter-btn">Electives</div>
+            </div>
+
+            <!-- Courses Grid -->
+            <div class="courses-grid">
+                <!-- Web Development Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">ICT 305</div>
+                        <h3 class="course-title">Web Development</h3>
+                        <div class="course-lecturer">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            Mr. Mugala
+                        </div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <span>Semester 2</span>
+                            <span>3 Credits</span>
+                        </div>
+                        <div class="course-stats">
+                            <div class="stat">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Resources</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">Assignments</div>
+                            </div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Progress</span>
+                                <span>75%</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <a href="course-detail.html" class="btn btn-primary">
+                                <i class="fas fa-play-circle"></i> Continue
+                            </a>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mathematics Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">MATH 201</div>
+                        <h3 class="course-title">Advanced Mathematics</h3>
+                        <div class="course-lecturer">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            Dr. Johnson
+                        </div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <span>Semester 2</span>
+                            <span>4 Credits</span>
+                        </div>
+                        <div class="course-stats">
+                            <div class="stat">
+                                <div class="stat-value">18</div>
+                                <div class="stat-label">Resources</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">5</div>
+                                <div class="stat-label">Assignments</div>
+                            </div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 60%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Progress</span>
+                                <span>60%</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <a href="course-detail.html" class="btn btn-primary">
+                                <i class="fas fa-play-circle"></i> Continue
+                            </a>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Systems Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">ICT 302</div>
+                        <h3 class="course-title">Database Systems</h3>
+                        <div class="course-lecturer">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            Prof. Williams
+                        </div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <span>Semester 2</span>
+                            <span>3 Credits</span>
+                        </div>
+                        <div class="course-stats">
+                            <div class="stat">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Resources</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">4</div>
+                                <div class="stat-label">Assignments</div>
+                            </div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 85%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Progress</span>
+                                <span>85%</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <a href="course-detail.html" class="btn btn-primary">
+                                <i class="fas fa-play-circle"></i> Continue
+                            </a>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile App Development Course -->
+                <div class="course-card">
+                    <div class="course-header">
+                        <div class="course-code">ICT 304</div>
+                        <h3 class="course-title">Mobile App Development</h3>
+                        <div class="course-lecturer">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            Prof. Chen
+                        </div>
+                    </div>
+                    <div class="course-body">
+                        <div class="course-info">
+                            <span>Semester 2</span>
+                            <span>3 Credits</span>
+                        </div>
+                        <div class="course-stats">
+                            <div class="stat">
+                                <div class="stat-value">9</div>
+                                <div class="stat-label">Resources</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2</div>
+                                <div class="stat-label">Assignments</div>
+                            </div>
+                        </div>
+                        <div class="course-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%;"></div>
+                            </div>
+                            <div class="progress-text">
+                                <span>Progress</span>
+                                <span>45%</span>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <a href="course-detail.html" class="btn btn-primary">
+                                <i class="fas fa-play-circle"></i> Continue
+                            </a>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Courses -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Completed Courses</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-header" style="background: var(--success);">
+                            <div class="course-code">ICT 201</div>
+                            <h3 class="course-title">Programming Fundamentals</h3>
+                            <div class="course-lecturer">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                Dr. Roberts
+                            </div>
+                        </div>
+                        <div class="course-body">
+                            <div style="text-align: center; color: var(--success); margin-bottom: 15px;">
+                                <i class="fas fa-check-circle" style="font-size: 2rem;"></i>
+                                <div style="font-weight: 600; margin-top: 5px;">Completed</div>
+                            </div>
+                            <div class="course-actions">
+                                <button class="btn btn-outline" style="flex: 1;">
+                                    <i class="fas fa-eye"></i> Review
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ University Library - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Courses-specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Semester filtering
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // In a real app, this would filter the courses
+                    console.log('Filtering by:', this.textContent);
+                });
+            });
+
+            // Course card interactions
+            document.querySelectorAll('.course-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    if (!e.target.closest('.btn')) {
+                        // Navigate to course detail if not clicking a button
+                        window.location.href = 'course-detail.html';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

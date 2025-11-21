@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        /* Assignments Specific Styles */
+        .assignments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .assignment-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .assignment-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-graded {
+            background-color: #cce7ff;
+            color: #004085;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-overdue {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .assignment-progress {
+            margin-top: 15px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .progress-label {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .progress-percent {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #9b59b6);
+            border-radius: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .course-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .course-details {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            flex-wrap: wrap;
+        }
+
+        .course-description {
+            color: var(--text);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .assignment-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .assignment-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="lecturerdashboard.html" class="logo" aria-label="ClassIQ Home">
+            <img class="logo-img" src="logo.png" alt="ClassIQ logo">
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">School Library</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+            <a href="lecturerdashboard.html">Dashboard</a>
+            <a href="lecturer profile 2.html">My Profile</a>
+            <a href="lecturercourses.html">Courses</a>
+            <a href="lecyurer students.html">Students</a>
+            <a href="lecturer assignments.html" class="active">Assignments</a>
+            <a href="lecturer resourses.html">Resources</a>
+        </nav>
+
+        <div class="header-options">
+            <div class="theme-toggle">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">MM</div>
+            </div>
+        </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar-header">
+            <h2 id="sidebar-name">Mr. Mugala</h2>
+            <p>School Library</p>
+        </div>
+        <div class="sidebar-nav">
+            <a href="lecturerdashboard.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="lecturer profile 2.html" class="nav-item"><i class="fas fa-user-tie"></i> My Profile</a>
+            <a href="lecturercourses.html" class="nav-item"><i class="fas fa-book"></i> My Courses</a>
+            <a href="lecyurer students.html" class="nav-item"><i class="fas fa-users"></i> Students</a>
+            <a href="lecturer assignments.html" class="nav-item active"><i class="fas fa-tasks"></i> Assignments</a>
+            <a href="lecturer resourses.html" class="nav-item"><i class="fas fa-file-upload"></i> Resources</a>
+            <a href="login.html" class="nav-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>Assignments</h1>
+                    <p>Create and manage student assignments</p>
+                </div>
+                <div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Assignment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Assignment Tabs -->
+            <div class="assignment-tabs">
+                <button class="tab-btn active">All Assignments</button>
+                <button class="tab-btn">Active</button>
+                <button class="tab-btn">Graded</button>
+                <button class="tab-btn">Drafts</button>
+                <button class="tab-btn">Overdue</button>
+            </div>
+
+            <div class="assignments-grid">
+                <!-- Assignment 1 -->
+                <div class="assignment-card">
+                    <div class="assignment-status status-active">Active</div>
+                    <h3 class="course-name">React Portfolio Website</h3>
+                    <div class="course-details">
+                        <span><i class="fas fa-book"></i> CS205 - Web Technologies</span>
+                        <span><i class="fas fa-calendar"></i> Due: Apr 20, 2025</span>
+                    </div>
+                    <p class="course-description">
+                        Create a personal portfolio website using React.js with at least 5 components and responsive design.
+                    </p>
+                    <div class="assignment-progress">
+                        <div class="progress-header">
+                            <span class="progress-label">Submissions</span>
+                            <span class="progress-percent">42/45</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 93%"></div>
+                        </div>
+                    </div>
+                    <div class="assignment-meta">
+                        <span>100 points</span>
+                        <span>15% of grade</span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary btn-sm">Grade</button>
+                        <button class="btn btn-outline btn-sm">View Submissions</button>
+                        <button class="btn btn-outline btn-sm">Edit</button>
+                    </div>
+                </div>
+
+                <!-- Assignment 2 -->
+                <div class="assignment-card">
+                    <div class="assignment-status status-graded">Graded</div>
+                    <h3 class="course-name">Binary Tree Implementation</h3>
+                    <div class="course-details">
+                        <span><i class="fas fa-book"></i> CS201 - Data Structures</span>
+                        <span><i class="fas fa-calendar"></i> Due: Mar 25, 2025</span>
+                    </div>
+                    <p class="course-description">
+                        Implement binary tree data structure with insertion, deletion, and traversal methods in Java.
+                    </p>
+                    <div class="assignment-progress">
+                        <div class="progress-header">
+                            <span class="progress-label">Submissions</span>
+                            <span class="progress-percent">45/45</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="assignment-meta">
+                        <span>100 points</span>
+                        <span>20% of grade</span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary btn-sm">View Grades</button>
+                        <button class="btn btn-outline btn-sm">Statistics</button>
+                        <button class="btn btn-outline btn-sm">Reuse</button>
+                    </div>
+                </div>
+
+                <!-- Assignment 3 -->
+                <div class="assignment-card">
+                    <div class="assignment-status status-pending">Draft</div>
+                    <h3 class="course-name">Database Design Project</h3>
+                    <div class="course-details">
+                        <span><i class="fas fa-book"></i> CS210 - Database Systems</span>
+                        <span><i class="fas fa-calendar"></i> Due: Apr 10, 2025</span>
+                    </div>
+                    <p class="course-description">
+                        Design and implement a normalized database schema for a library management system.
+                    </p>
+                    <div class="assignment-progress">
+                        <div class="progress-header">
+                            <span class="progress-label">Submissions</span>
+                            <span class="progress-percent">15/38</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 39%"></div>
+                        </div>
+                    </div>
+                    <div class="assignment-meta">
+                        <span>150 points</span>
+                        <span>25% of grade</span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary btn-sm">Publish</button>
+                        <button class="btn btn-outline btn-sm">Edit</button>
+                        <button class="btn btn-outline btn-sm">Preview</button>
+                    </div>
+                </div>
+
+                <!-- Assignment 4 -->
+                <div class="assignment-card">
+                    <div class="assignment-status status-overdue">Overdue</div>
+                    <h3 class="course-name">JavaScript Algorithms</h3>
+                    <div class="course-details">
+                        <span><i class="fas fa-book"></i> CS205 - Web Technologies</span>
+                        <span><i class="fas fa-calendar"></i> Due: Mar 5, 2025</span>
+                    </div>
+                    <p class="course-description">
+                        Implement sorting and searching algorithms in JavaScript with unit tests.
+                    </p>
+                    <div class="assignment-progress">
+                        <div class="progress-header">
+                            <span class="progress-label">Submissions</span>
+                            <span class="progress-percent">38/45</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 84%"></div>
+                        </div>
+                    </div>
+                    <div class="assignment-meta">
+                        <span>80 points</span>
+                        <span>12% of grade</span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-primary btn-sm">Grade</button>
+                        <button class="btn btn-outline btn-sm">Send Reminders</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assignment Statistics -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px;">
+                <div style="background-color: var(--card-bg); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px var(--shadow);">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">28</div>
+                    <div style="color: var(--text-light); font-size: 0.9rem;">Total Assignments</div>
+                </div>
+                <div style="background-color: var(--card-bg); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px var(--shadow);">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">8</div>
+                    <div style="color: var(--text-light); font-size: 0.9rem;">Active</div>
+                </div>
+                <div style="background-color: var(--card-bg); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px var(--shadow);">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">15</div>
+                    <div style="color: var(--text-light); font-size: 0.9rem;">Graded</div>
+                </div>
+                <div style="background-color: var(--card-bg); padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px var(--shadow);">
+                    <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">2</div>
+                    <div style="color: var(--text-light); font-size: 0.9rem;">Overdue</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ Lecturer Portal - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme and navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            // Check for saved theme preference
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                themeToggle.checked = true;
+                applyDarkTheme();
+            }
+            
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    applyDarkTheme();
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    applyLightTheme();
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            function applyDarkTheme() {
+                document.documentElement.style.setProperty('--primary', '#5a4fcf');
+                document.documentElement.style.setProperty('--card-bg', '#1e1e2e');
+                document.documentElement.style.setProperty('--bg', '#121212');
+                document.documentElement.style.setProperty('--text', '#e1e1e6');
+                document.documentElement.style.setProperty('--text-light', '#a8a8b3');
+                document.documentElement.style.setProperty('--border', '#323238');
+                document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.3)');
+            }
+
+            function applyLightTheme() {
+                document.documentElement.style.setProperty('--primary', '#7b68ee');
+                document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                document.documentElement.style.setProperty('--bg', '#f0f2f5');
+                document.documentElement.style.setProperty('--text', '#333');
+                document.documentElement.style.setProperty('--text-light', '#7f8c8d');
+                document.documentElement.style.setProperty('--border', '#e1e8ed');
+                document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.1)');
+            }
+
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Set active navigation
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sidebarItems = document.querySelectorAll('.sidebar-nav a');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+            
+            sidebarItems.forEach(item => {
+                if (item.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

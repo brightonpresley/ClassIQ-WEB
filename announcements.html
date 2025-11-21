@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        .announcement-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .announcements-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .announcement-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .announcement-card.important {
+            border-left-color: var(--accent);
+            background: linear-gradient(90deg, rgba(255,107,107,0.05) 0%, transparent 100%);
+        }
+
+        .announcement-card.urgent {
+            border-left-color: #ff9800;
+            background: linear-gradient(90deg, rgba(255,152,0,0.05) 0%, transparent 100%);
+        }
+
+        .announcement-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .announcement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .announcement-title {
+            color: var(--text);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .announcement-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .announcement-author {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .announcement-date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .announcement-priority {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .priority-high {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+        }
+
+        .priority-medium {
+            background: rgba(255, 152, 0, 0.1);
+            color: #ff9800;
+        }
+
+        .priority-low {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+
+        .announcement-content {
+            margin-bottom: 15px;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .announcement-attachments {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .attachment {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--bg);
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .attachment:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .announcement-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="ClassIQ" class="logo-img">
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">University library</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="resources.html">Resources</a>
+            <a href="courses.html">Courses</a>
+            <a href="library.html">Library</a>
+            <a href="calendar.html">Calendar</a>
+            <a href="campus-life.html">Campus Life</a>
+            <a href="announcements.html" class="active">Announcements</a>
+        </div>
+        
+        <div class="header-options">
+            <div class="theme-toggle">
+                <i class="fas fa-sun light-icon"></i>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fas fa-moon dark-icon"></i>
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-avatar">BS</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Brighton Presley Sinazongwe</h2>
+                <p>ICT • 3rd Year</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="assignments.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="past-papers.html" class="nav-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Past Papers</span>
+                </a>
+                <a href="lecture-notes.html" class="nav-item">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Lecture Notes</span>
+                </a>
+                <a href="recommended-books.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Recommended Books</span>
+                </a>
+                <a href="class-schedule.html" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Class Schedule</span>
+                </a>
+                <a href="grades.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Grades & Results</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>Announcements</h1>
+                    <p>Stay updated with the latest university news and updates</p>
+                </div>
+                <div>
+                    <a href="#" class="view-all">
+                        <i class="fas fa-bell"></i> Notification Settings
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search Box -->
+            <div class="search-box">
+                <input type="text" placeholder="Search announcements...">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <!-- Announcement Filters -->
+            <div class="announcement-filters">
+                <div class="filter-btn active">All Announcements</div>
+                <div class="filter-btn">Academic</div>
+                <div class="filter-btn">Administrative</div>
+                <div class="filter-btn">Events</div>
+                <div class="filter-btn">Urgent</div>
+                <div class="filter-btn">Unread</div>
+            </div>
+
+            <!-- Announcements List -->
+            <div class="announcements-list">
+                <!-- Urgent Announcement -->
+                <div class="announcement-card urgent">
+                    <div class="announcement-header">
+                        <div>
+                            <h3 class="announcement-title">Final Examination Schedule Released</h3>
+                            <div class="announcement-meta">
+                                <div class="announcement-author">
+                                    <i class="fas fa-user-tie"></i>
+                                    Registrar's Office
+                                </div>
+                                <div class="announcement-date">
+                                    <i class="fas fa-calendar"></i>
+                                    December 10, 2023 • 09:00 AM
+                                </div>
+                            </div>
+                        </div>
+                        <div class="announcement-priority priority-high">URGENT</div>
+                    </div>
+                    <div class="announcement-content">
+                        <p>The final examination schedule for Semester 2, 2023 has been published. All students are required to check their personalized exam schedules on the student portal. Please ensure you arrive at your designated examination venue at least 30 minutes before your scheduled time.</p>
+                        <p><strong>Important Notes:</strong></p>
+                        <ul>
+                            <li>Bring your student ID card to all examinations</li>
+                            <li>No electronic devices allowed in examination halls</li>
+                            <li>Check for any last-minute venue changes</li>
+                        </ul>
+                    </div>
+                    <div class="announcement-attachments">
+                        <a href="#" class="attachment">
+                            <i class="fas fa-file-pdf"></i>
+                            Exam Schedule.pdf
+                        </a>
+                        <a href="#" class="attachment">
+                            <i class="fas fa-file-alt"></i>
+                            Examination Rules.docx
+                        </a>
+                    </div>
+                    <div class="announcement-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-check"></i> Mark as Read
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-flag"></i> Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Important Announcement -->
+                <div class="announcement-card important">
+                    <div class="announcement-header">
+                        <div>
+                            <h3 class="announcement-title">Christmas Holiday Schedule</h3>
+                            <div class="announcement-meta">
+                                <div class="announcement-author">
+                                    <i class="fas fa-user-tie"></i>
+                                    University Administration
+                                </div>
+                                <div class="announcement-date">
+                                    <i class="fas fa-calendar"></i>
+                                    December 5, 2023 • 02:30 PM
+                                </div>
+                            </div>
+                        </div>
+                        <div class="announcement-priority priority-medium">IMPORTANT</div>
+                    </div>
+                    <div class="announcement-content">
+                        <p>The university will be closed for the Christmas holiday from December 22, 2023, to January 2, 2024. All administrative offices will resume normal operations on January 3, 2024.</p>
+                        <p>Student residences will remain open during this period for international students and those who need to stay on campus. The library will operate with reduced hours (9:00 AM - 4:00 PM) during the holiday period.</p>
+                    </div>
+                    <div class="announcement-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-check"></i> Mark as Read
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Regular Announcement -->
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <div>
+                            <h3 class="announcement-title">New Library Resources Available</h3>
+                            <div class="announcement-meta">
+                                <div class="announcement-author">
+                                    <i class="fas fa-user-tie"></i>
+                                    Library Department
+                                </div>
+                                <div class="announcement-date">
+                                    <i class="fas fa-calendar"></i>
+                                    December 3, 2023 • 10:15 AM
+                                </div>
+                            </div>
+                        </div>
+                        <div class="announcement-priority priority-low">GENERAL</div>
+                    </div>
+                    <div class="announcement-content">
+                        <p>We are excited to announce that the university library has acquired access to several new digital resources and databases. These include:</p>
+                        <ul>
+                            <li>IEEE Xplore Digital Library</li>
+                            <li>ACM Digital Library</li>
+                            <li>SpringerLink Journal Collection</li>
+                            <li>Additional e-books in computer science and engineering</li>
+                        </ul>
+                        <p>These resources are available through the library portal. Please contact the library help desk if you need assistance accessing these materials.</p>
+                    </div>
+                    <div class="announcement-attachments">
+                        <a href="#" class="attachment">
+                            <i class="fas fa-external-link-alt"></i>
+                            Access Library Portal
+                        </a>
+                    </div>
+                    <div class="announcement-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-check"></i> Mark as Read
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course-specific Announcement -->
+                <div class="announcement-card">
+                    <div class="announcement-header">
+                        <div>
+                            <h3 class="announcement-title">Web Development Project Submission Deadline Extended</h3>
+                            <div class="announcement-meta">
+                                <div class="announcement-author">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                    Mr. Mugala
+                                </div>
+                                <div class="announcement-date">
+                                    <i class="fas fa-calendar"></i>
+                                    December 1, 2023 • 04:45 PM
+                                </div>
+                            </div>
+                        </div>
+                        <div class="announcement-priority priority-medium">COURSE UPDATE</div>
+                    </div>
+                    <div class="announcement-content">
+                        <p>Due to numerous requests, the submission deadline for the Web Development final project has been extended to <strong>December 18, 2023, at 11:59 PM</strong>.</p>
+                        <p>Please use this additional time to thoroughly test your applications and ensure all requirements are met. The grading rubric remains unchanged.</p>
+                        <p>If you have any questions, please attend my office hours or post in the course discussion forum.</p>
+                    </div>
+                    <div class="announcement-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-check"></i> Mark as Read
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" style="padding: 12px 30px; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer;">
+                    <i class="fas fa-refresh"></i> Load More Announcements
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ University Library - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Announcements functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // In real app, this would filter announcements
+                    console.log('Filtering by:', this.textContent);
+                });
+            });
+
+            // Mark as read functionality
+            document.querySelectorAll('.action-btn .fa-check').forEach(icon => {
+                icon.closest('.action-btn').addEventListener('click', function() {
+                    const announcement = this.closest('.announcement-card');
+                    announcement.style.opacity = '0.7';
+                    this.innerHTML = '<i class="fas fa-check-double"></i> Read';
+                    this.style.color = 'var(--success)';
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.querySelector('.search-box input');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                filterAnnouncements(searchTerm);
+            });
+
+            function filterAnnouncements(searchTerm) {
+                const announcements = document.querySelectorAll('.announcement-card');
+                announcements.forEach(announcement => {
+                    const title = announcement.querySelector('.announcement-title').textContent.toLowerCase();
+                    const content = announcement.querySelector('.announcement-content').textContent.toLowerCase();
+                    const isVisible = title.includes(searchTerm) || content.includes(searchTerm);
+                    announcement.style.display = isVisible ? 'block' : 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

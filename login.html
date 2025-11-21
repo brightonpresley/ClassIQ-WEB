@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .dark-mode body {
+            background: linear-gradient(120deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .login-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px var(--shadow);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px;
+        }
+
+        /* Updated logo styles: image overlaps the text */
+        .logo {
+            position: relative;
+            text-align: center;
+            margin-bottom: 30px;
+            height: 110px; /* reserve space for overlap */
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            z-index: 3;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+            border-radius: 8px;
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            margin: 0;
+            position: relative;
+            padding-top: 70px; /* pushes text down so image sits on top of it */
+            font-size: 1.6rem;
+            z-index: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg);
+            color: var(--text);
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .login-options a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .user-type {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .user-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .user-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <!-- Replace with your custom logo -->
+            <img src="logo.png" alt="ClassIQ">
+            <h1>ClassIQ</h1>
+        </div>
+
+        <div class="user-type">
+            <div class="user-option active" data-role="student">Student</div>
+            <div class="user-option" data-role="lecturer">Lecturer</div>
+            <div class="user-option" data-role="admin">Admin</div>
+        </div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" id="login-btn" class="btn">Login</button>
+        </form>
+
+        <div class="login-options">
+            <a href="forgot-password.html">Forgot Password?</a>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script>
+        // User type selection
+        document.querySelectorAll('.user-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.user-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Login form submission
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const userType = (document.querySelector('.user-option.active') || {}).dataset.role || 'student';
+            const btn = document.getElementById('login-btn');
+
+            // Simple responsive feedback
+            btn.disabled = true;
+            btn.setAttribute('aria-busy', 'true');
+            const originalText = btn.textContent;
+            btn.textContent = 'Signing in...';
+
+            // Simulate quick check (replace with real auth later)
+            setTimeout(() => {
+                if (userType === 'admin') {
+                    // Admin fixed credentials: admin1 / admin1
+                    if (username === 'admin1' && password === 'admin1') {
+                        localStorage.setItem('username', username);
+                        localStorage.setItem('role', userType);
+                        window.location.href = 'admin.html';
+                        return;
+                    } else {
+                        alert('Invalid admin credentials');
+                    }
+                } else {
+                    // Student / Lecturer: simple pass-through for now
+                    if (username && password) {
+                        localStorage.setItem('username', username);
+                        localStorage.setItem('role', userType);
+                        // Redirect lecturers to the lecturer dashboard
+                        if (userType.toLowerCase() === 'lecturer') {
+                            window.location.href = 'lecturerdashboard.html';
+                        } else {
+                            window.location.href = 'dashboard.html?login=success';
+                        }
+                        return;
+                    } else {
+                        alert('Please enter both username and password');
+                    }
+                }
+
+                // restore button state on failure
+                btn.disabled = false;
+                btn.removeAttribute('aria-busy');
+                btn.textContent = originalText;
+            }, 300);
+        });
+
+        // Initialize theme
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for saved theme preference
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                const toggle = document.getElementById('theme-toggle');
+                if (toggle) toggle.checked = true;
+            }
+        });
+    </script>
+</body>
+</html>

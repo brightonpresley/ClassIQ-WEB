@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resources | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        /* Resources Specific Styles */
+        .upload-area {
+            background-color: var(--bg);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background-color: rgba(123, 104, 238, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .resource-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .resource-details {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .resource-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .folder-structure {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .folder-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .folder-item:last-child {
+            border-bottom: none;
+        }
+
+        .folder-icon {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .recent-uploads {
+            margin-top: 30px;
+        }
+
+        .upload-list {
+            list-style: none;
+        }
+
+        .upload-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .upload-item:last-child {
+            border-bottom: none;
+        }
+
+        .upload-item-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="lecturer_dashboard.html" class="logo">
+            <div class="logo-img" style="background-color: var(--primary); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">Lecturer Portal</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="lecturer_dashboard.html">Dashboard</a>
+            <a href="lecturer_profile.html">My Profile</a>
+            <a href="lecturer_courses.html">My Courses</a>
+            <a href="lecturer_students.html">Students</a>
+            <a href="lecturer_assignments.html">Assignments</a>
+            <a href="lecturer_resources.html" class="active">Upload Resources</a>
+        </div>
+        
+        <div class="header-options">
+            <div class="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-avatar">MM</div>
+                <span>Mr. Mugala</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Mr. Mugala</h2>
+                <p>Web Development Lecturer</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="lecturer_dashboard.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="lecturer_profile.html" class="nav-item">
+                    <i class="fas fa-user-tie"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="lecturer_courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="lecturer_students.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Students</span>
+                </a>
+                <a href="lecturer_assignments.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="lecturer_resources.html" class="nav-item active">
+                    <i class="fas fa-file-upload"></i>
+                    <span>Upload Resources</span>
+                </a>
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>Upload Resources</h1>
+                    <p>Share learning materials with students</p>
+                </div>
+                <div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-folder-plus"></i> Create Folder
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resource Tabs -->
+            <div class="resource-tabs">
+                <button class="tab-btn active">All Resources</button>
+                <button class="tab-btn">Documents</button>
+                <button class="tab-btn">Videos</button>
+                <button class="tab-btn">Presentations</button>
+                <button class="tab-btn">Code Files</button>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <h3>Upload Files</h3>
+                <p>Drag and drop files here or click to browse</p>
+                <button class="btn btn-primary" style="margin-top: 15px;">
+                    <i class="fas fa-file-upload"></i> Browse Files
+                </button>
+            </div>
+
+            <!-- Folder Structure -->
+            <div class="folder-structure">
+                <h3 style="margin-bottom: 20px; color: var(--primary);">Course Folders</h3>
+                <div class="folder-item">
+                    <i class="fas fa-folder folder-icon"></i>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">CS205 - Web Technologies</div>
+                        <div style="font-size: 0.8rem; color: var(--text-light);">12 files, 156 MB</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm">View</button>
+                </div>
+                <div class="folder-item">
+                    <i class="fas fa-folder folder-icon"></i>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">CS201 - Data Structures</div>
+                        <div style="font-size: 0.8rem; color: var(--text-light);">15 files, 89 MB</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm">View</button>
+                </div>
+                <div class="folder-item">
+                    <i class="fas fa-folder folder-icon"></i>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">CS210 - Database Systems</div>
+                        <div style="font-size: 0.8rem; color: var(--text-light);">10 files, 45 MB</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm">View</button>
+                </div>
+            </div>
+
+            <!-- Resources Grid -->
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="resource-name">React.js Fundamentals</div>
+                    <div class="resource-details">
+                        Complete guide to React.js concepts and best practices
+                    </div>
+                    <div class="resource-meta">
+                        <span>PDF Document</span>
+                        <span>2.4 MB</span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline btn-sm">Download</button>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                        <button class="btn btn-outline btn-sm">Edit</button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-video"></i>
+                    </div>
+                    <div class="resource-name">JavaScript ES6 Tutorial</div>
+                    <div class="resource-details">
+                        Video tutorial covering modern JavaScript features
+                    </div>
+                    <div class="resource-meta">
+                        <span>Video File</span>
+                        <span>45.2 MB</span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline btn-sm">Download</button>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                        <button class="btn btn-outline btn-sm">Edit</button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <div class="resource-name">Project Starter Code</div>
+                    <div class="resource-details">
+                        Starter template for web development projects
+                    </div>
+                    <div class="resource-meta">
+                        <span>ZIP Archive</span>
+                        <span>8.7 MB</span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline btn-sm">Download</button>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                        <button class="btn btn-outline btn-sm">Edit</button>
+                    </div>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-file-powerpoint"></i>
+                    </div>
+                    <div class="resource-name">Database Design Slides</div>
+                    <div class="resource-details">
+                        Presentation on database normalization and design
+                    </div>
+                    <div class="resource-meta">
+                        <span>Presentation</span>
+                        <span>5.1 MB</span>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline btn-sm">Download</button>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                        <button class="btn btn-outline btn-sm">Edit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Uploads -->
+            <div class="recent-uploads">
+                <h3 style="margin-bottom: 20px; color: var(--primary);">Recent Uploads</h3>
+                <div class="folder-structure">
+                    <div class="upload-item">
+                        <div class="upload-item-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">Data Structures Cheat Sheet</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">Uploaded 2 hours ago • 1.2 MB</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                    </div>
+                    <div class="upload-item">
+                        <div class="upload-item-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">React Components Library</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">Uploaded yesterday • 3.8 MB</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                    </div>
+                    <div class="upload-item">
+                        <div class="upload-item-icon">
+                            <i class="fas fa-file-video"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">Node.js API Tutorial</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">Uploaded 2 days ago • 28.5 MB</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ Lecturer Portal - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme and navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            
+            // Check for saved theme preference
+            const currentTheme = localStorage.getItem('theme');
+            if (currentTheme === 'dark') {
+                themeToggle.checked = true;
+                applyDarkTheme();
+            }
+            
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    applyDarkTheme();
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    applyLightTheme();
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+
+            function applyDarkTheme() {
+                document.documentElement.style.setProperty('--primary', '#5a4fcf');
+                document.documentElement.style.setProperty('--card-bg', '#1e1e2e');
+                document.documentElement.style.setProperty('--bg', '#121212');
+                document.documentElement.style.setProperty('--text', '#e1e1e6');
+                document.documentElement.style.setProperty('--text-light', '#a8a8b3');
+                document.documentElement.style.setProperty('--border', '#323238');
+                document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.3)');
+            }
+
+            function applyLightTheme() {
+                document.documentElement.style.setProperty('--primary', '#7b68ee');
+                document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                document.documentElement.style.setProperty('--bg', '#f0f2f5');
+                document.documentElement.style.setProperty('--text', '#333');
+                document.documentElement.style.setProperty('--text-light', '#7f8c8d');
+                document.documentElement.style.setProperty('--border', '#e1e8ed');
+                document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.1)');
+            }
+
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Drag and drop functionality
+            const uploadArea = document.getElementById('upload-area');
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                this.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                alert('Files would be uploaded here in a real application.');
+            });
+
+            // Set active navigation
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sidebarItems = document.querySelectorAll('.sidebar-nav a');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+            
+            sidebarItems.forEach(item => {
+                if (item.getAttribute('href') === currentPage) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

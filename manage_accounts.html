@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Accounts | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        .accounts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .filter-dropdown {
+            min-width: 150px;
+        }
+
+        .filter-dropdown select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .accounts-table {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+            gap: 15px;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+            gap: 15px;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .table-row:last-child {
+            border-bottom: none;
+        }
+
+        .table-row:hover {
+            background: var(--bg);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-details h4 {
+            color: var(--text);
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+
+        .user-details p {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+
+        .status-inactive {
+            background: rgba(158, 158, 158, 0.1);
+            color: #9e9e9e;
+        }
+
+        .status-suspended {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+        }
+
+        .role-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            background: rgba(123, 104, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+            color: var(--text-light);
+        }
+
+        .action-btn:hover {
+            background: var(--bg);
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .pagination-info {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .pagination-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .page-btn {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 1024px) {
+            .table-header,
+            .table-row {
+                grid-template-columns: 1fr 1fr 1fr auto;
+            }
+            
+            .user-details p,
+            .last-login {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .table-header,
+            .table-row {
+                grid-template-columns: 1fr auto;
+                gap: 10px;
+            }
+            
+            .role,
+            .status,
+            .last-login {
+                display: none;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="ClassIQ" class="logo-img">
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">University library</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="admin.html" class="active">Admin</a>
+        </div>
+        
+        <div class="header-options">
+            <div class="theme-toggle">
+                <i class="fas fa-sun light-icon"></i>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fas fa-moon dark-icon"></i>
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-avatar">AD</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Dashboard</h2>
+                <p>System Administrator</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="admin.html" class="nav-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Admin Dashboard</span>
+                </a>
+                <a href="manage_accounts.html" class="nav-item active">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Manage Accounts</span>
+                </a>
+                <a href="student_registration.html" class="nav-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Register Student</span>
+                </a>
+                <a href="lecturer_registration.html" class="nav-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Register Lecturer</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>System Settings</span>
+                </a>
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>Manage Accounts</h1>
+                    <p>Manage user accounts and permissions across the system</p>
+                </div>
+                <div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-download"></i> Export Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Accounts Header -->
+            <div class="accounts-header">
+                <div class="user-stats">
+                    <div style="display: flex; gap: 20px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">1,248</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Total Students</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">86</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Lecturers</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">12</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Administrators</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <input type="text" placeholder="Search users by name, email, or ID...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filter-dropdown">
+                    <select>
+                        <option value="">All Roles</option>
+                        <option value="student">Students</option>
+                        <option value="lecturer">Lecturers</option>
+                        <option value="admin">Administrators</option>
+                    </select>
+                </div>
+                <div class="filter-dropdown">
+                    <select>
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary">
+                    <i class="fas fa-filter"></i> Apply Filters
+                </button>
+            </div>
+
+            <!-- Accounts Table -->
+            <div class="accounts-table">
+                <div class="table-header">
+                    <div>User</div>
+                    <div>Role</div>
+                    <div>Status</div>
+                    <div>Last Login</div>
+                    <div>Created</div>
+                    <div>Actions</div>
+                </div>
+
+                <!-- Student Account -->
+                <div class="table-row">
+                    <div class="user-info">
+                        <div class="user-avatar">BS</div>
+                        <div class="user-details">
+                            <h4>Brighton Sinazongwe</h4>
+                            <p>EU2021ICT0012 • brighton@student.edu</p>
+                        </div>
+                    </div>
+                    <div class="role">
+                        <span class="role-badge">Student</span>
+                    </div>
+                    <div class="status">
+                        <span class="status-badge status-active">Active</span>
+                    </div>
+                    <div class="last-login">Today, 14:23</div>
+                    <div class="created">Sep 15, 2021</div>
+                    <div class="action-buttons">
+                        <button class="action-btn" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" title="Reset Password">
+                            <i class="fas fa-key"></i>
+                        </button>
+                        <button class="action-btn" title="View Profile">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn" title="Suspend" style="color: #ff9800;">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lecturer Account -->
+                <div class="table-row">
+                    <div class="user-info">
+                        <div class="user-avatar">MM</div>
+                        <div class="user-details">
+                            <h4>Mr. Mugala</h4>
+                            <p>STAFF0023 • m.mugala@edu.edu</p>
+                        </div>
+                    </div>
+                    <div class="role">
+                        <span class="role-badge">Lecturer</span>
+                    </div>
+                    <div class="status">
+                        <span class="status-badge status-active">Active</span>
+                    </div>
+                    <div class="last-login">Yesterday, 09:45</div>
+                    <div class="created">Jan 10, 2020</div>
+                    <div class="action-buttons">
+                        <button class="action-btn" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" title="Reset Password">
+                            <i class="fas fa-key"></i>
+                        </button>
+                        <button class="action-btn" title="View Profile">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="action-btn" title="Manage Courses">
+                            <i class="fas fa-book"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Admin Account -->
+                <div class="table-row">
+                    <div class="user-info">
+                        <div class="user-avatar">AD</div>
+                        <div class="user-details">
+                            <h4>System Administrator</h4>
+                            <p>ADMIN001 • admin@classiq.edu</p>
+                        </div>
+                    </div>
+                    <div class="role">
+                        <span class="role-badge">Administrator</span>
+                    </div>
+                    <div class="status">
+                        <span class="status-badge status-active">Active</span>
+                    </div>
+                    <div class="last-login">Today, 08:30</div>
+                    <div class="created">Mar 1, 2022</div>
+                    <div class="action-buttons">
+                        <button class="action-btn" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" title="Reset Password">
+                            <i class="fas fa-key"></i>
+                        </button>
+                        <button class="action-btn" title="View Logs">
+                            <i class="fas fa-clipboard-list"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Inactive Student -->
+                <div class="table-row">
+                    <div class="user-info">
+                        <div class="user-avatar">SJ</div>
+                        <div class="user-details">
+                            <h4>Sarah Johnson</h4>
+                            <p>EU2020BUS0045 • sarah@student.edu</p>
+                        </div>
+                    </div>
+                    <div class="role">
+                        <span class="role-badge">Student</span>
+                    </div>
+                    <div class="status">
+                        <span class="status-badge status-inactive">Inactive</span>
+                    </div>
+                    <div class="last-login">2 weeks ago</div>
+                    <div class="created">Sep 10, 2020</div>
+                    <div class="action-buttons">
+                        <button class="action-btn" title="Activate">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <button class="action-btn" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn" title="View Profile">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suspended Account -->
+                <div class="table-row">
+                    <div class="user-info">
+                        <div class="user-avatar">RJ</div>
+                        <div class="user-details">
+                            <h4>Robert Johnson</h4>
+                            <p>EU2022ICT0078 • robert@student.edu</p>
+                        </div>
+                    </div>
+                    <div class="role">
+                        <span class="role-badge">Student</span>
+                    </div>
+                    <div class="status">
+                        <span class="status-badge status-suspended">Suspended</span>
+                    </div>
+                    <div class="last-login">1 month ago</div>
+                    <div class="created">Sep 5, 2022</div>
+                    <div class="action-buttons">
+                        <button class="action-btn" title="Reinstate">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="action-btn" title="View Details">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                        <button class="action-btn" title="Delete" style="color: #f44336;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-info">
+                    Showing 1-5 of 1,346 users
+                </div>
+                <div class="pagination-controls">
+                    <button class="page-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <button class="page-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ University Library - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Account management functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.querySelector('.search-box input');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                filterUsers(searchTerm);
+            });
+
+            function filterUsers(searchTerm) {
+                const rows = document.querySelectorAll('.table-row');
+                rows.forEach(row => {
+                    const userName = row.querySelector('h4').textContent.toLowerCase();
+                    const userEmail = row.querySelector('p').textContent.toLowerCase();
+                    const isVisible = userName.includes(searchTerm) || userEmail.includes(searchTerm);
+                    row.style.display = isVisible ? 'grid' : 'none';
+                });
+            }
+
+            // Action button handlers
+            document.querySelectorAll('.action-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const row = this.closest('.table-row');
+                    const userName = row.querySelector('h4').textContent;
+                    const action = this.title;
+
+                    switch(action) {
+                        case 'Edit':
+                            alert(`Editing user: ${userName}`);
+                            break;
+                        case 'Reset Password':
+                            alert(`Resetting password for: ${userName}`);
+                            break;
+                        case 'View Profile':
+                            alert(`Viewing profile of: ${userName}`);
+                            break;
+                        case 'Suspend':
+                            if (confirm(`Suspend user: ${userName}?`)) {
+                                alert(`User ${userName} suspended`);
+                            }
+                            break;
+                        case 'Activate':
+                            alert(`Activating user: ${userName}`);
+                            break;
+                        case 'Reinstate':
+                            alert(`Reinstating user: ${userName}`);
+                            break;
+                        case 'Delete':
+                            if (confirm(`Permanently delete user: ${userName}?`)) {
+                                alert(`User ${userName} deleted`);
+                            }
+                            break;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

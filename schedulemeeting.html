@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Meeting | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        /* Schedule Meeting Specific Styles */
+        .meeting-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .meeting-header {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            align-items: flex-start;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .lecturer-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            flex-shrink: 0;
+        }
+
+        .lecturer-info {
+            flex: 1;
+        }
+
+        .lecturer-name {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .lecturer-title {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .lecturer-department {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .meeting-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(123, 104, 238, 0.1);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%237b68ee' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .datetime-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .availability-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .time-slot {
+            background-color: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .time-slot:hover {
+            border-color: var(--primary);
+            background-color: rgba(123, 104, 238, 0.05);
+        }
+
+        .time-slot.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .time-slot.unavailable {
+            background-color: var(--border);
+            color: var(--text-light);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .meeting-type-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .meeting-type {
+            background-color: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .meeting-type:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .meeting-type.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .meeting-type i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .meeting-summary {
+            background-color: var(--bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .summary-value {
+            color: var(--text);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .office-hours {
+            background-color: var(--bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .office-hours-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .office-hours-list {
+            list-style: none;
+        }
+
+        .office-hours-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .office-hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .meeting-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .meeting-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .datetime-group {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .availability-slots {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-img" style="background-color: var(--primary); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white;">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">University Portal</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="resources.html">Resources</a>
+            <a href="courses.html">Courses</a>
+            <a href="library.html">Library</a>
+            <a href="lecturer-profile.html">Lecturers</a>
+            <a href="announcements.html">Announcements</a>
+        </div>
+        
+        <div class="header-options">
+            <div class="theme-toggle">
+                <i class="fas fa-sun"></i>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fas fa-moon"></i>
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-avatar">BS</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Brighton Presley Sinazongwe</h2>
+                <p>ICT • 3rd Year</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="assignments.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="past-papers.html" class="nav-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Past Papers</span>
+                </a>
+                <a href="lecture-notes.html" class="nav-item">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Lecture Notes</span>
+                </a>
+                <a href="recommended-books.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Recommended Books</span>
+                </a>
+                <a href="class-schedule.html" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Class Schedule</span>
+                </a>
+                <a href="lecturer-profile.html" class="nav-item">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Lecturer Profiles</span>
+                </a>
+                <a href="grades.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Grades & Results</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>Schedule a Meeting</h1>
+                    <p>Book a meeting with your lecturer</p>
+                </div>
+                <div>
+                    <a href="lecturer-profile.html" class="btn btn-outline">
+                        <i class="fas fa-arrow-left"></i> Back to Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- Meeting Container -->
+            <div class="meeting-container">
+                <!-- Lecturer Info Header -->
+                <div class="meeting-header">
+                    <img src="https://placehold.co/100x100/7b68ee/FFFFFF?text=DR" alt="Dr. Sarah Johnson" class="lecturer-avatar">
+                    <div class="lecturer-info">
+                        <h2 class="lecturer-name">Dr. Sarah Johnson</h2>
+                        <p class="lecturer-title">Associate Professor of Computer Science</p>
+                        
+                        <div class="lecturer-department">
+                            <i class="fas fa-university"></i>
+                            <span>Department of Computer Science & Information Technology</span>
+                        </div>
+                        <div class="lecturer-department">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Office: CS Building, Room 305</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="meeting-grid">
+                    <!-- Left Column - Meeting Form -->
+                    <div>
+                        <form id="meeting-form">
+                            <!-- Meeting Purpose -->
+                            <div class="form-section">
+                                <h3 class="section-title">Meeting Details</h3>
+                                
+                                <div class="form-group">
+                                    <label for="meeting-purpose" class="form-label">Meeting Purpose *</label>
+                                    <select id="meeting-purpose" class="form-control form-select" required>
+                                        <option value="">Select a purpose</option>
+                                        <option value="course-advice">Course Advice & Guidance</option>
+                                        <option value="assignment-help">Assignment Help</option>
+                                        <option value="project-discussion">Project Discussion</option>
+                                        <option value="career-advice">Career Advice</option>
+                                        <option value="research-discussion">Research Discussion</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="related-course" class="form-label">Related Course (Optional)</label>
+                                    <select id="related-course" class="form-control form-select">
+                                        <option value="">Select a course</option>
+                                        <option value="CS201">CS201 - Data Structures</option>
+                                        <option value="CS203">CS203 - Database Systems</option>
+                                        <option value="CS205">CS205 - Web Technologies</option>
+                                        <option value="CS207">CS207 - Software Engineering</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="meeting-description" class="form-label">Meeting Description *</label>
+                                    <textarea id="meeting-description" class="form-control" placeholder="Please describe what you'd like to discuss..." required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Meeting Type -->
+                            <div class="form-section">
+                                <h3 class="section-title">Meeting Type</h3>
+                                
+                                <div class="meeting-type-options">
+                                    <div class="meeting-type selected" data-type="in-person">
+                                        <i class="fas fa-user"></i>
+                                        <div>In-Person</div>
+                                    </div>
+                                    <div class="meeting-type" data-type="virtual">
+                                        <i class="fas fa-video"></i>
+                                        <div>Virtual</div>
+                                    </div>
+                                    <div class="meeting-type" data-type="phone">
+                                        <i class="fas fa-phone"></i>
+                                        <div>Phone Call</div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="meeting-type" value="in-person">
+                            </div>
+
+                            <!-- Date & Time -->
+                            <div class="form-section">
+                                <h3 class="section-title">Select Date & Time</h3>
+                                
+                                <div class="form-group">
+                                    <label for="meeting-date" class="form-label">Preferred Date *</label>
+                                    <input type="date" id="meeting-date" class="form-control" min="" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Available Time Slots</label>
+                                    <div class="availability-slots" id="time-slots">
+                                        <!-- Time slots will be populated by JavaScript -->
+                                    </div>
+                                </div>
+                                <input type="hidden" id="selected-time" required>
+                            </div>
+
+                            <!-- Duration -->
+                            <div class="form-section">
+                                <h3 class="section-title">Meeting Duration</h3>
+                                
+                                <div class="form-group">
+                                    <select id="meeting-duration" class="form-control form-select" required>
+                                        <option value="15">15 minutes</option>
+                                        <option value="30" selected>30 minutes</option>
+                                        <option value="45">45 minutes</option>
+                                        <option value="60">60 minutes</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right Column - Summary & Info -->
+                    <div>
+                        <!-- Meeting Summary -->
+                        <div class="meeting-summary">
+                            <h3 class="section-title">Meeting Summary</h3>
+                            
+                            <div class="summary-item">
+                                <span class="summary-label">Lecturer:</span>
+                                <span class="summary-value">Dr. Sarah Johnson</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span class="summary-label">Purpose:</span>
+                                <span class="summary-value" id="summary-purpose">-</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span class="summary-label">Course:</span>
+                                <span class="summary-value" id="summary-course">-</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span class="summary-label">Type:</span>
+                                <span class="summary-value" id="summary-type">In-Person</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span class="summary-label">Date & Time:</span>
+                                <span class="summary-value" id="summary-datetime">-</span>
+                            </div>
+                            
+                            <div class="summary-item">
+                                <span class="summary-label">Duration:</span>
+                                <span class="summary-value" id="summary-duration">30 minutes</span>
+                            </div>
+
+                            <button type="submit" form="meeting-form" class="btn btn-primary btn-full">
+                                <i class="fas fa-calendar-check"></i> Schedule Meeting
+                            </button>
+                        </div>
+
+                        <!-- Office Hours -->
+                        <div class="office-hours">
+                            <div class="office-hours-title">Dr. Johnson's Office Hours</div>
+                            <ul class="office-hours-list">
+                                <li>
+                                    <span>Monday</span>
+                                    <span>10:00 AM - 12:00 PM</span>
+                                </li>
+                                <li>
+                                    <span>Wednesday</span>
+                                    <span>2:00 PM - 4:00 PM</span>
+                                </li>
+                                <li>
+                                    <span>Friday</span>
+                                    <span>9:00 AM - 11:00 AM</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Additional Info -->
+                        <div class="office-hours">
+                            <div class="office-hours-title">Meeting Guidelines</div>
+                            <ul class="office-hours-list">
+                                <li>Please arrive 5 minutes early for in-person meetings</li>
+                                <li>Virtual meeting links will be sent via email</li>
+                                <li>Cancel at least 2 hours in advance if unable to attend</li>
+                                <li>Prepare specific questions to make the most of your time</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button type="submit" form="meeting-form" class="btn btn-primary">
+                        <i class="fas fa-calendar-check"></i> Schedule Meeting
+                    </button>
+                    <button type="button" class="btn btn-outline" id="save-draft">
+                        <i class="fas fa-save"></i> Save as Draft
+                    </button>
+                    <a href="lecturer-profile.html" class="btn btn-outline">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ University Portal - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Schedule Meeting specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('meeting-date').min = today;
+
+            // Meeting type selection
+            const meetingTypes = document.querySelectorAll('.meeting-type');
+            const meetingTypeInput = document.getElementById('meeting-type');
+            
+            meetingTypes.forEach(type => {
+                type.addEventListener('click', function() {
+                    meetingTypes.forEach(t => t.classList.remove('selected'));
+                    this.classList.add('selected');
+                    meetingTypeInput.value = this.dataset.type;
+                    updateSummary('type', this.querySelector('div').textContent);
+                });
+            });
+
+            // Time slot selection
+            const timeSlotsContainer = document.getElementById('time-slots');
+            const selectedTimeInput = document.getElementById('selected-time');
+            
+            // Generate time slots (in a real app, this would come from the lecturer's availability)
+            const timeSlots = [
+                '09:00 AM', '09:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM',
+                '02:00 PM', '02:30 PM', '03:00 PM', '03:30 PM', '04:00 PM'
+            ];
+            
+            const unavailableSlots = ['09:00 AM', '11:00 AM', '03:30 PM']; // Example unavailable slots
+            
+            timeSlots.forEach(slot => {
+                const isUnavailable = unavailableSlots.includes(slot);
+                const timeSlot = document.createElement('div');
+                timeSlot.className = `time-slot ${isUnavailable ? 'unavailable' : ''}`;
+                timeSlot.textContent = slot;
+                
+                if (!isUnavailable) {
+                    timeSlot.addEventListener('click', function() {
+                        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                        this.classList.add('selected');
+                        selectedTimeInput.value = slot;
+                        updateDateTimeSummary();
+                    });
+                }
+                
+                timeSlotsContainer.appendChild(timeSlot);
+            });
+
+            // Form field updates
+            document.getElementById('meeting-purpose').addEventListener('change', function() {
+                updateSummary('purpose', this.options[this.selectedIndex].text);
+            });
+            
+            document.getElementById('related-course').addEventListener('change', function() {
+                updateSummary('course', this.value ? this.options[this.selectedIndex].text : '-');
+            });
+            
+            document.getElementById('meeting-duration').addEventListener('change', function() {
+                updateSummary('duration', this.options[this.selectedIndex].text);
+            });
+            
+            document.getElementById('meeting-date').addEventListener('change', function() {
+                updateDateTimeSummary();
+            });
+
+            // Update summary functions
+            function updateSummary(field, value) {
+                document.getElementById(`summary-${field}`).textContent = value;
+            }
+            
+            function updateDateTimeSummary() {
+                const date = document.getElementById('meeting-date').value;
+                const time = selectedTimeInput.value;
+                
+                if (date && time) {
+                    const formattedDate = new Date(date).toLocaleDateString('en-US', { 
+                        weekday: 'short', 
+                        month: 'short', 
+                        day: 'numeric' 
+                    });
+                    updateSummary('datetime', `${formattedDate} at ${time}`);
+                }
+            }
+
+            // Form submission
+            document.getElementById('meeting-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!selectedTimeInput.value) {
+                    alert('Please select a time slot for your meeting.');
+                    return;
+                }
+                
+                // In a real application, this would send the data to a server
+                alert('Meeting scheduled successfully! You will receive a confirmation email shortly.');
+                
+                // Redirect back to lecturer profile
+                setTimeout(() => {
+                    window.location.href = 'lecturer-profile.html';
+                }, 1500);
+            });
+
+            // Save draft functionality
+            document.getElementById('save-draft').addEventListener('click', function() {
+                alert('Meeting details saved as draft. You can complete scheduling later.');
+            });
+
+            // Theme toggle functionality
+            const themeToggle = document.getElementById('theme-toggle');
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    document.documentElement.style.setProperty('--primary', '#5a4fcf');
+                    document.documentElement.style.setProperty('--card-bg', '#1e1e2e');
+                    document.documentElement.style.setProperty('--bg', '#121212');
+                    document.documentElement.style.setProperty('--text', '#e1e1e6');
+                    document.documentElement.style.setProperty('--text-light', '#a8a8b3');
+                    document.documentElement.style.setProperty('--border', '#323238');
+                    document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.3)');
+                } else {
+                    document.documentElement.style.setProperty('--primary', '#7b68ee');
+                    document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                    document.documentElement.style.setProperty('--bg', '#f0f2f5');
+                    document.documentElement.style.setProperty('--text', '#333');
+                    document.documentElement.style.setProperty('--text-light', '#7f8c8d');
+                    document.documentElement.style.setProperty('--border', '#e1e8ed');
+                    document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.1)');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

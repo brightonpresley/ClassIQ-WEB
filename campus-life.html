@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Life | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .campus-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .campus-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            color: var(--text);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .card-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .events-section {
+            margin-bottom: 30px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .event-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .event-title {
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .event-date {
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .event-details {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .event-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .clubs-section {
+            margin-bottom: 30px;
+        }
+
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .club-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .club-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .club-name {
+            color: var(--text);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .club-members {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .campus-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="ClassIQ" class="logo-img">
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">University library</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="academics.html">Academics</a>
+            <a href="resources.html">Resources</a>
+            <a href="courses.html">Courses</a>
+            <a href="library.html">Library</a>
+            <a href="calendar.html">Calendar</a>
+            <a href="campus-life.html" class="active">Campus Life</a>
+            <a href="announcements.html">Announcements</a>
+        </div>
+        
+        <div class="header-options">
+            <div class="theme-toggle">
+                <i class="fas fa-sun light-icon"></i>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fas fa-moon dark-icon"></i>
+            </div>
+            
+            <div class="user-menu">
+                <div class="user-avatar">BS</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Brighton Presley Sinazongwe</h2>
+                <p>ICT • 3rd Year</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>My Courses</span>
+                </a>
+                <a href="assignments.html" class="nav-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="past-papers.html" class="nav-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Past Papers</span>
+                </a>
+                <a href="lecture-notes.html" class="nav-item">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Lecture Notes</span>
+                </a>
+                <a href="recommended-books.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Recommended Books</span>
+                </a>
+                <a href="class-schedule.html" class="nav-item">
+                    <i class="fas fa-calendar"></i>
+                    <span>Class Schedule</span>
+                </a>
+                <a href="grades.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Grades & Results</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="login.html" class="nav-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>Campus Life</h1>
+                    <p>Explore student activities, clubs, and campus events</p>
+                </div>
+                <div>
+                    <a href="#" class="view-all">
+                        <i class="fas fa-plus"></i> Submit Event
+                    </a>
+                </div>
+            </div>
+
+            <!-- Campus Tabs -->
+            <div class="campus-tabs">
+                <div class="tab-btn active">All Activities</div>
+                <div class="tab-btn">Student Clubs</div>
+                <div class="tab-btn">Sports</div>
+                <div class="tab-btn">Cultural Events</div>
+                <div class="tab-btn">Volunteering</div>
+                <div class="tab-btn">Workshops</div>
+            </div>
+
+            <!-- Campus Features Grid -->
+            <div class="campus-grid">
+                <!-- Student Clubs -->
+                <div class="campus-card">
+                    <div class="card-image">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Student Clubs</h3>
+                        <p class="card-description">
+                            Join one of our 25+ student clubs and societies. From coding clubs to debate teams, there's something for everyone.
+                        </p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-users"></i> 25+ Clubs</span>
+                            <span><i class="fas fa-user-friends"></i> 1,200+ Members</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn btn-primary">Explore Clubs</a>
+                            <a href="#" class="btn btn-outline">Start a Club</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sports & Recreation -->
+                <div class="campus-card">
+                    <div class="card-image">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Sports & Recreation</h3>
+                        <p class="card-description">
+                            Stay active with our sports facilities, intramural leagues, and fitness classes. Open to all skill levels.
+                        </p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-dumbbell"></i> 15 Sports</span>
+                            <span><i class="fas fa-trophy"></i> 5 Championships</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn btn-primary">View Sports</a>
+                            <a href="#" class="btn btn-outline">Join Team</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cultural Events -->
+                <div class="campus-card">
+                    <div class="card-image">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Cultural Events</h3>
+                        <p class="card-description">
+                            Experience diverse cultures through music, dance, art exhibitions, and international food festivals.
+                        </p>
+                        <div class="card-stats">
+                            <span><i class="fas fa-calendar"></i> Monthly Events</span>
+                            <span><i class="fas fa-globe-americas"></i> 15+ Cultures</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="#" class="btn btn-primary">View Events</a>
+                            <a href="#" class="btn btn-outline">Perform</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Events -->
+            <div class="events-section">
+                <div class="card-header">
+                    <h2 class="card-title">Upcoming Campus Events</h2>
+                    <a href="#" class="view-all">View All Events</a>
+                </div>
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-header">
+                            <div>
+                                <div class="event-title">Annual Tech Symposium</div>
+                                <div class="event-details">
+                                    Join us for presentations on emerging technologies, startup pitches, and networking with industry professionals.
+                                </div>
+                            </div>
+                            <div class="event-date">Dec 15</div>
+                        </div>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Main Auditorium</span>
+                            <span><i class="fas fa-clock"></i> 9:00 AM - 5:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-header">
+                            <div>
+                                <div class="event-title">Basketball Tournament Finals</div>
+                                <div class="event-details">
+                                    Cheer for your favorite teams in the inter-departmental basketball championship finals.
+                                </div>
+                            </div>
+                            <div class="event-date">Dec 18</div>
+                        </div>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Sports Complex</span>
+                            <span><i class="fas fa-clock"></i> 2:00 PM - 6:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-header">
+                            <div>
+                                <div class="event-title">Christmas Charity Drive</div>
+                                <div class="event-details">
+                                    Participate in our annual charity event to support local communities. Food, clothing, and toy donations welcome.
+                                </div>
+                            </div>
+                            <div class="event-date">Dec 20</div>
+                        </div>
+                        <div class="event-meta">
+                            <span><i class="fas fa-map-marker-alt"></i> Student Center</span>
+                            <span><i class="fas fa-clock"></i> 10:00 AM - 4:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popular Clubs -->
+            <div class="clubs-section">
+                <div class="card-header">
+                    <h2 class="card-title">Popular Student Clubs</h2>
+                    <a href="#" class="view-all">View All Clubs</a>
+                </div>
+                <div class="clubs-grid">
+                    <div class="club-card">
+                        <div class="club-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="club-name">Programming Club</div>
+                        <div class="club-members">245 Members</div>
+                        <p class="card-description" style="font-size: 0.9rem;">
+                            Weekly coding challenges, hackathons, and tech workshops.
+                        </p>
+                        <button class="btn btn-primary" style="width: 100%;">Join Club</button>
+                    </div>
+
+                    <div class="club-card">
+                        <div class="club-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <div class="club-name">Debate Society</div>
+                        <div class="club-members">180 Members</div>
+                        <p class="card-description" style="font-size: 0.9rem;">
+                            Develop public speaking and critical thinking skills.
+                        </p>
+                        <button class="btn btn-primary" style="width: 100%;">Join Club</button>
+                    </div>
+
+                    <div class="club-card">
+                        <div class="club-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="club-name">Music & Arts</div>
+                        <div class="club-members">320 Members</div>
+                        <p class="card-description" style="font-size: 0.9rem;">
+                            Band practice, art exhibitions, and cultural performances.
+                        </p>
+                        <button class="btn btn-primary" style="width: 100%;">Join Club</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ University Library - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Campus life functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    // In real app, this would filter content
+                    console.log('Showing:', this.textContent);
+                });
+            });
+
+            // Join club buttons
+            document.querySelectorAll('.club-card .btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const clubName = this.closest('.club-card').querySelector('.club-name').textContent;
+                    alert(`Joining club: ${clubName}`);
+                    this.textContent = 'Pending Approval';
+                    this.disabled = true;
+                });
+            });
+
+            // Event card interactions
+            document.querySelectorAll('.event-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const eventTitle = this.querySelector('.event-title').textContent;
+                    alert(`Viewing details for: ${eventTitle}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

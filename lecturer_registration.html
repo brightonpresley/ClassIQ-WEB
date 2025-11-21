@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Lecturer | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="auth.css">
+    <style>
+        .registration-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            width: 20px;
+            height: 2px;
+            background: var(--border);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .courses-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .course-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .course-checkbox:hover {
+            border-color: var(--primary);
+        }
+
+        .course-checkbox input[type="checkbox"] {
+            margin: 0;
+        }
+
+        .qualification-entry {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .qualification-entry input {
+            flex: 1;
+        }
+
+        .remove-qualification {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="ClassIQ" class="logo-img">
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">University library</span>
+        </a>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="admin.html">Admin</a>
+        </div>
+        
+        <div class="header-options">
+            <div class="theme-toggle">
+                <i class="fas fa-sun light-icon"></i>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fas fa-moon dark-icon"></i>
+            </div>
+            
+            <div class="user-menu">
+                <a href="login.html" class="btn-outline" style="color: white; border-color: white; padding: 8px 16px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="logo.png" alt="ClassIQ" style="height: 60px;">
+                <h1>Register Lecturer</h1>
+                <p>Add a new lecturer to the ClassIQ system</p>
+            </div>
+
+            <!-- Registration Steps -->
+            <div class="registration-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Academic Info</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Courses & Access</div>
+                </div>
+            </div>
+
+            <form id="lecturer-registration-form">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3 class="section-title">Personal Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <select id="title" name="title">
+                                <option value="">Select Title</option>
+                                <option value="mr">Mr.</option>
+                                <option value="ms">Ms.</option>
+                                <option value="mrs">Mrs.</option>
+                                <option value="dr">Dr.</option>
+                                <option value="prof">Prof.</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department *</label>
+                            <select id="department" name="department" required>
+                                <option value="">Select Department</option>
+                                <option value="ict">Information and Communication Technology</option>
+                                <option value="mathematics">Mathematics</option>
+                                <option value="business">Business Administration</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="science">Natural Sciences</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Information -->
+                <div class="form-section">
+                    <h3 class="section-title">Academic Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="staffId">Staff ID *</label>
+                        <input type="text" id="staffId" name="staffId" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="position">Position *</label>
+                        <select id="position" name="position" required>
+                            <option value="">Select Position</option>
+                            <option value="lecturer">Lecturer</option>
+                            <option value="senior-lecturer">Senior Lecturer</option>
+                            <option value="associate-professor">Associate Professor</option>
+                            <option value="professor">Professor</option>
+                            <option value="visiting-lecturer">Visiting Lecturer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Qualifications</label>
+                        <div id="qualifications-container">
+                            <div class="qualification-entry">
+                                <input type="text" placeholder="Degree (e.g., PhD Computer Science)" required>
+                                <input type="text" placeholder="Institution" required>
+                                <input type="number" placeholder="Year" min="1950" max="2030" required>
+                                <button type="button" class="remove-qualification">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-outline" onclick="addQualification()" style="margin-top: 10px;">
+                            <i class="fas fa-plus"></i> Add Qualification
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialization">Area of Specialization</label>
+                        <textarea id="specialization" name="specialization" rows="3" placeholder="Brief description of teaching and research interests..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Courses and Access -->
+                <div class="form-section">
+                    <h3 class="section-title">Courses & System Access</h3>
+                    
+                    <div class="form-group">
+                        <label>Assign Courses</label>
+                        <div class="courses-selection">
+                            <label class="course-checkbox">
+                                <input type="checkbox" name="courses" value="ict101">
+                                <span>ICT 101 - Intro to Computing</span>
+                            </label>
+                            <label class="course-checkbox">
+                                <input type="checkbox" name="courses" value="ict210">
+                                <span>ICT 210 - Advanced JavaScript</span>
+                            </label>
+                            <label class="course-checkbox">
+                                <input type="checkbox" name="courses" value="ict305">
+                                <span>ICT 305 - Web Development</span>
+                            </label>
+                            <label class="course-checkbox">
+                                <input type="checkbox" name="courses" value="ict302">
+                                <span>ICT 302 - Database Systems</span>
+                            </label>
+                            <label class="course-checkbox">
+                                <input type="checkbox" name="courses" value="ict304">
+                                <span>ICT 304 - Mobile App Development</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="username">Username *</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Temporary Password *</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="accessLevel">System Access Level</label>
+                        <select id="accessLevel" name="accessLevel">
+                            <option value="lecturer">Lecturer (Default)</option>
+                            <option value="course-coordinator">Course Coordinator</option>
+                            <option value="department-head">Department Head</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Office Information -->
+                <div class="form-section">
+                    <h3 class="section-title">Office Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="officeNumber">Office Number</label>
+                            <input type="text" id="officeNumber" name="officeNumber">
+                        </div>
+                        <div class="form-group">
+                            <label for="officeHours">Office Hours</label>
+                            <input type="text" id="officeHours" name="officeHours" placeholder="e.g., Mon-Wed 10am-12pm">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bio">Professional Bio</label>
+                        <textarea id="bio" name="bio" rows="4" placeholder="Brief professional biography for student profiles..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Register Lecturer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ University Library - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script>
+        // Lecturer registration functionality
+        function addQualification() {
+            const container = document.getElementById('qualifications-container');
+            const newEntry = document.createElement('div');
+            newEntry.className = 'qualification-entry';
+            newEntry.innerHTML = `
+                <input type="text" placeholder="Degree (e.g., PhD Computer Science)" required>
+                <input type="text" placeholder="Institution" required>
+                <input type="number" placeholder="Year" min="1950" max="2030" required>
+                <button type="button" class="remove-qualification">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            container.appendChild(newEntry);
+
+            // Add event listener to remove button
+            newEntry.querySelector('.remove-qualification').addEventListener('click', function() {
+                if (container.children.length > 1) {
+                    container.removeChild(newEntry);
+                }
+            });
+        }
+
+        // Form submission
+        document.getElementById('lecturer-registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Form validation
+            const formData = new FormData(this);
+            const lecturerData = Object.fromEntries(formData);
+            
+            // Simulate registration process
+            alert('Lecturer registration submitted successfully!');
+            console.log('Lecturer Data:', lecturerData);
+            
+            // Redirect to admin page or show success message
+            window.location.href = 'admin.html?registration=success';
+        });
+
+        // Initialize remove buttons for existing qualification entries
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.remove-qualification').forEach(button => {
+                button.addEventListener('click', function() {
+                    const container = document.getElementById('qualifications-container');
+                    if (container.children.length > 1) {
+                        this.parentElement.remove();
+                    }
+                });
+            });
+
+            // Auto-generate username based on name
+            document.getElementById('firstName').addEventListener('blur', generateUsername);
+            document.getElementById('lastName').addEventListener('blur', generateUsername);
+
+            function generateUsername() {
+                const firstName = document.getElementById('firstName').value.toLowerCase();
+                const lastName = document.getElementById('lastName').value.toLowerCase();
+                
+                if (firstName && lastName) {
+                    const username = firstName.charAt(0) + lastName;
+                    document.getElementById('username').value = username;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

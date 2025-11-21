@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resources | ClassIQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <style>
+        /* Resources Specific Styles */yles */
+        .upload-area {ile-container {
+            background-color: var(--bg);-bg);
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            padding: 40px;5px 15px var(--shadow);
+            text-align: center;;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }lecturer-header {
+            display: flex;
+        .upload-area:hover {
+            border-color: var(--primary);
+        }   align-items: flex-start;
+        }
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background-color: rgba(123, 104, 238, 0.1);
+        }   height: 180px;
+            border-radius: 50%;
+        .upload-icon {: cover;
+            font-size: 3rem;d var(--primary);
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .lecturer-info {
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px; {
+        }   font-size: 2.2rem;
+            color: var(--primary);
+        .resource-card {m: 5px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s;
+        }   margin-bottom: 15px;
+            font-weight: 600;
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }lecturer-department {
+            display: flex;
+        .resource-icon { center;
+            width: 50px;
+            height: 50px;: 8px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: white;ap;
+            font-size: 1.3rem;
+        }   margin-top: 20px;
+        }
+        .resource-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text);;
+        }   gap: 8px;
+            color: var(--text);
+        .resource-details {: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }   color: var(--primary);
+            font-size: 1.1rem;
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }   flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;8rem;
+            font-size: 1rem;;
+            display: inline-flex;;
+            align-items: center;
+            gap: 8px;
+        }stat-label {
+            color: var(--text-light);
+        .btn-primary { 0.9rem;
+            background: var(--primary);
+            color: white;
+        }lecturer-section {
+            margin-bottom: 30px;
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }section-title {
+            font-size: 1.5rem;
+        .btn-outline {(--primary);
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);id var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;text);
+        }   margin-bottom: 20px;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        .profile-actions { 25px;
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;: var(--bg);
+        }   border-radius: 8px;
+            padding: 20px;
+        .resource-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;px;
+        }
+
+        .tab-btn {e {
+            padding: 12px 24px;
+            background: transparent;
+            border: none;500;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;: repeat(auto-fill, minmax(300px, 1fr));
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }course-card {
+            background-color: var(--bg);
+        .tab-btn:hover {s: 8px;
+            color: var(--primary);
+        }   border-left: 4px solid var(--primary);
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }   color: var(--text-light);
+            margin-bottom: 5px;
+        .folder-structure {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;rem;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px var(--shadow);
+        }   color: var(--primary);
+        }
+        .folder-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;5px;
+            border-bottom: 1px solid var(--border);
+        }   color: var(--text-light);
+        }
+        .folder-item:last-child {
+            border-bottom: none;
+        }   color: var(--text);
+            line-height: 1.5;
+        .folder-icon {tom: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }btn {
+            padding: 10px 20px;
+        .recent-uploads {: 8px;
+            margin-top: 30px;
+        }   cursor: pointer;
+            transition: all 0.3s;
+        .upload-list {ne;
+            list-style: none;
+        }   display: inline-flex;
+            align-items: center;
+        .upload-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;r(--primary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .upload-item:last-child {
+            border-bottom: none;imary-dark);
+        }
+
+        .upload-item-icon {
+            width: 40px;transparent;
+            height: 40px;olid var(--primary);
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;y);
+            color: white;
+        }
+    </style>
+</head> .lecturer-actions {
+<body>      display: flex;
+    <!-- Header -->px;
+    <header class="header">x;
+        <a href="lecturerdashboard.html" class="logo" aria-label="ClassIQ Home">
+            <img class="logo-img" src="logo.png" alt="ClassIQ logo">
+            <span>ClassIQ</span>
+            <span class="logo-subtitle">School Library</span>urs {
+        </a>r(--bg);
+
+        <nav class="nav-links" aria-label="Primary navigation">padding: 20px;
+            <a href="lecturerdashboard.html">Dashboard</a>    margin-top: 15px;
+            <a href="lecturer profile 2.html">My Profile</a>
+            <a href="lecturercourses.html">Courses</a>
+            <a href="lecyurer students.html">Students</a>
+            <a href="lecturer assignments.html">Assignments</a>
+            <a href="lecturer resourses.html" class="active">Resources</a>
+        </nav>
+
+        <div class="header-options">dding: 10px 0;
+            <div class="theme-toggle">    border-bottom: 1px solid var(--border);
+                <label class="toggle-switch">
+                    <input type="checkbox" id="theme-toggle">ween;
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="user-menu">
+                <div class="user-avatar">MM</div>
+            </div>
+        </div>interests {
+    </header>display: flex;
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" aria-label="Sidebar">
+            <div class="sidebar-header">rest-tag {
+                <h2 id="sidebar-name">Mr. Mugala</h2>            background-color: var(--primary);
+                <p>School Library</p>
+            </div>
+            <div class="sidebar-nav">
+                <a href="lecturerdashboard.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>;
+                <a href="lecturer profile 2.html" class="nav-item"><i class="fas fa-user-tie"></i> My Profile</a>
+                <a href="lecturercourses.html" class="nav-item"><i class="fas fa-book"></i> My Courses</a>
+                <a href="lecyurer students.html" class="nav-item"><i class="fas fa-users"></i> Students</a>
+                <a href="lecturer assignments.html" class="nav-item"><i class="fas fa-tasks"></i> Assignments</a>rer-header {
+                <a href="lecturer resourses.html" class="nav-item active"><i class="fas fa-file-upload"></i> Resources</a>n;
+                <a href="login.html" class="nav-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <div class="page-header">
+                <div>
+                    <h1>Upload Resources</h1>
+                    <p>Share learning materials with students</p>
+                </div>
+                <div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-folder-plus"></i> Create Folder
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resource Tabs -->
+            <div class="resource-tabs">
+                <button class="tab-btn active">All Resources</button>
+                <button class="tab-btn">Documents</button>ClassIQ Home">
+                <button class="tab-btn">Videos</button>alt="ClassIQ logo">
+                <button class="tab-btn">Presentations</button>assIQ</span>
+                <button class="tab-btn">Code Files</button>rary</span>
+            </div>
+
+            <!-- Upload Area -->nav-links">
+            <div class="upload-area" id="upload-area">f="dashboard.html">Dashboard</a>
+                <div class="upload-icon"> href="academics.html">Academics</a>
+                    <i class="fas fa-cloud-upload-alt"></i>            <a href="resources.html">Resources</a>
+                </div>html">Courses</a>
+                <h3>Upload Files</h3>html">Library</a>
+                <p>Drag and drop files here or click to browse</p>.html" class="active">Lecturers</a>
+                <button class="btn btn-primary" style="margin-top: 15px;">announcements.html">Announcements</a>
+                    <i class="fas fa-file-upload"></i> Browse Files
+                </button>
+            </div>ader-options">
+s="theme-toggle">
+            <!-- Folder Structure -->
+            <div class="folder-structure">
+                <h3 style="margin-bottom: 20px; color: var(--primary);">Course Folders</h3>pe="checkbox" id="theme-toggle">
+                <div class="folder-item">pan class="slider"></span>
+                    <i class="fas fa-folder folder-icon"></i>label>
+                    <div style="flex: 1;">                <i class="fas fa-moon"></i>
+                        <div style="font-weight: 600;">CS205 - Web Technologies</div>
+                        <div style="font-size: 0.8rem; color: var(--text-light);">12 files, 156 MB</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm">View</button>
+                </div>
+                <div class="folder-item">
+                    <i class="fas fa-folder folder-icon"></i>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">CS201 - Data Structures</div>    <!-- Main Content -->
+                        <div style="font-size: 0.8rem; color: var(--text-light);">15 files, 89 MB</div>
+                    </div>
+                    <button class="btn btn-outline btn-sm">View</button>
+                </div>
+                <div class="folder-item">ighton Presley Sinazongwe</h2>
+                    <i class="fas fa-folder folder-icon"></i>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">CS210 - Database Systems</div>
+                        <div style="font-size: 0.8rem; color: var(--text-light);">10 files, 45 MB</div>
+                    </div>ass="fas fa-home"></i>
+                    <button class="btn btn-outline btn-sm">View</button>  <span>Dashboard</span>
+                </div>                </a>
+            </div>" class="nav-item">
+graduate"></i>
+            <!-- Resources Grid -->
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">></i>
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="resource-name">React.js Fundamentals</div>ssignments.html" class="nav-item">
+                    <div class="resource-details">
+                        Complete guide to React.js concepts and best practicespan>Assignments</span>
+                    </div>
+                    <div class="resource-meta">
+                        <span>PDF Document</span>pdf"></i>
+                        <span>2.4 MB</span>
+                    </div>
+                    <div class="profile-actions">ecture-notes.html" class="nav-item">
+                        <button class="btn btn-outline btn-sm">Download</button>
+                        <button class="btn btn-outline btn-sm">Share</button>pan>Lecture Notes</span>
+                        <button class="btn btn-outline btn-sm">Edit</button>
+                    </div>tem">
+                </div>></i>
+
+                <div class="resource-card">
+                    <div class="resource-icon">lass-schedule.html" class="nav-item">
+                        <i class="fas fa-file-video"></i>
+                    </div>pan>Class Schedule</span>
+                    <div class="resource-name">JavaScript ES6 Tutorial</div>a>
+                    <div class="resource-details">                <a href="lecturer-profile.html" class="nav-item active">
+                        Video tutorial covering modern JavaScript featuresa-user-tie"></i>
+                    </div>les</span>
+                    <div class="resource-meta">
+                        <span>Video File</span>v-item">
+                        <span>45.2 MB</span>
+                    </div>Grades & Results</span>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline btn-sm">Download</button>-item">
+                        <button class="btn btn-outline btn-sm">Share</button>
+                        <button class="btn btn-outline btn-sm">Edit</button>Settings</span>
+                    </div>
+                </div>tem">
+ut-alt"></i>
+                <div class="resource-card">Logout</span>
+                    <div class="resource-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <div class="resource-name">Project Starter Code</div>
+                    <div class="resource-details">-->
+                        Starter template for web development projectsntent">
+                    </div>            <div class="page-header">
+                    <div class="resource-meta">
+                        <span>ZIP Archive</span>
+                        <span>8.7 MB</span>, and contact details</p>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline btn-sm">Download</button>" id="schedule-meeting-btn">
+                        <button class="btn btn-outline btn-sm">Share</button>ing
+                        <button class="btn btn-outline btn-sm">Edit</button>on>
+                    </div>
+                </div>
+
+                <div class="resource-card">Profile Header -->
+                    <div class="resource-icon">r">
+                        <i class="fas fa-file-powerpoint"></i>
+                    </div>=DR" alt="Dr. Sarah Johnson" class="lecturer-avatar">
+                    <div class="resource-name">Database Design Slides</div>
+                    <div class="resource-details">2 class="lecturer-name">Dr. Sarah Johnson</h2>
+                        Presentation on database normalization and design  <p class="lecturer-title">Associate Professor of Computer Science</p>
+                    </div>                        
+                    <div class="resource-meta">r-department">
+                        <span>Presentation</span>iversity"></i>
+                        <span>5.1 MB</span> Science & Information Technology</span>
+                    </div>div>
+                    <div class="profile-actions">
+                        <button class="btn btn-outline btn-sm">Download</button>ation-cap"></i>
+                        <button class="btn btn-outline btn-sm">Share</button>niversity</span>
+                        <button class="btn btn-outline btn-sm">Edit</button>div>
+                    </div>
+                </div>tact">
+            </div>:sarah.johnson@edenuniversity.edu.zm" class="contact-item">
+      <i class="fas fa-envelope"></i>
+            <!-- Recent Uploads -->on@edenuniversity.edu.zm</span>
+            <div class="recent-uploads">
+                <h3 style="margin-bottom: 20px; color: var(--primary);">Recent Uploads</h3>
+                <div class="folder-structure">
+                    <div class="upload-item">      <span>+260 97 765 4321</span>
+                        <div class="upload-item-icon">      </div>
+                            <i class="fas fa-file-pdf"></i>                            <div class="contact-item">
+                        </div>as fa-map-marker-alt"></i>
+                        <div style="flex: 1;">S Building, Room 305</span>
+                            <div style="font-weight: 600;">Data Structures Cheat Sheet</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">Uploaded 2 hours ago • 1.2 MB</div>div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Share</button>">
+                    </div>
+                    <div class="upload-item">      <div class="stat-value">8</div>
+                        <div class="upload-item-icon">t-label">Years Teaching</div>
+                            <i class="fas fa-file-code"></i>
+                        </div>t-item">
+                        <div style="flex: 1;">      <div class="stat-value">12</div>
+                            <div style="font-weight: 600;">React Components Library</div>label">Courses</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">Uploaded yesterday • 3.8 MB</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                    </div>      <div class="stat-label">Rating</div>
+                    <div class="upload-item">      </div>
+                        <div class="upload-item-icon">          <div class="stat-item">
+                            <i class="fas fa-file-video"></i>                                <div class="stat-value">25+</div>
+                        </div>v class="stat-label">Publications</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600;">Node.js API Tutorial</div>
+                            <div style="font-size: 0.8rem; color: var(--text-light);">Uploaded 2 days ago • 28.5 MB</div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">Share</button>
+                    </div>
+                </div>ass="btn btn-primary">
+            </div>ope"></i> Send Message
+        </div>
+    </div>
+ss="fas fa-file-pdf"></i> Download CV
+    <!-- Footer -->
+    <footer class="footer">n class="btn btn-outline">
+        <p>ClassIQ Lecturer Portal - Empowering Education Through Technology</p>"></i> Rate Lecturer
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme and navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('theme-toggle');tion-title">About</h3>
+            
+            // Check for saved theme preferencerah Johnson is an Associate Professor in the Department of Computer Science with over 8 years of teaching experience. 
+            const currentTheme = localStorage.getItem('theme');cial Intelligence, Machine Learning, and Data Science. Her research focuses on developing 
+            if (currentTheme === 'dark') {language processing and computer vision applications.
+                themeToggle.checked = true;
+                applyDarkTheme();t-text">
+            }sity, Dr. Johnson worked as a research scientist at Google AI, where she contributed to 
+            ished over 25 research papers in top-tier conferences 
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    applyDarkTheme();
+                    localStorage.setItem('theme', 'dark');="info-grid" style="margin-top: 25px;">
+                } else {iv class="info-card">
+                    applyLightTheme();      <div class="info-label">Research Interests</div>
+                    localStorage.setItem('theme', 'light');          <div class="research-interests">
+                }                  <span class="interest-tag">Artificial Intelligence</span>
+            });                            <span class="interest-tag">Machine Learning</span>
+         <span class="interest-tag">Natural Language Processing</span>
+            function applyDarkTheme() { <span class="interest-tag">Computer Vision</span>
+                document.documentElement.style.setProperty('--primary', '#5a4fcf');
+                document.documentElement.style.setProperty('--card-bg', '#1e1e2e');
+                document.documentElement.style.setProperty('--bg', '#121212');       </div>
+                document.documentElement.style.setProperty('--text', '#e1e1e6');                    <div class="info-card">
+                document.documentElement.style.setProperty('--text-light', '#a8a8b3');            <div class="info-label">Office Hours</div>
+                document.documentElement.style.setProperty('--border', '#323238');urs">
+                document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.3)');
+            }
+                        <span>Monday</span>
+            function applyLightTheme() { AM - 12:00 PM</span>
+                document.documentElement.style.setProperty('--primary', '#7b68ee');
+                document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                document.documentElement.style.setProperty('--bg', '#f0f2f5');ednesday</span>
+                document.documentElement.style.setProperty('--text', '#333');   <span>2:00 PM - 4:00 PM</span>
+                document.documentElement.style.setProperty('--text-light', '#7f8c8d');                   </li>
+                document.documentElement.style.setProperty('--border', '#e1e8ed');                    <li>
+                document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.1)');
+            } <span>9:00 AM - 11:00 AM</span>
+
+            // Tab functionality
+            const tabBtns = document.querySelectorAll('.tab-btn');</div>
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tabBtns.forEach(b => b.classList.remove('active'));>
+                    this.classList.add('active');
+                });            <!-- Courses Section -->
+            });e-container">
+
+            // Drag and drop functionality
+            const uploadArea = document.getElementById('upload-area');
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });           <div class="course-details">
+                                        <span><i class="fas fa-users"></i> 45 Students</span>
+            uploadArea.addEventListener('dragleave', function() {ss="fas fa-star"></i> 4.7/5.0</span>
+                this.classList.remove('dragover');
+            });
+            thms, knowledge representation, and machine learning basics.
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();ntent: center;">
+                this.classList.remove('dragover');
+                alert('Files would be uploaded here in a real application.');
+            });       </div>
+
+            // Set active navigation2 -->
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('.nav-links a');course-code">CS305</div>
+            const sidebarItems = document.querySelectorAll('.sidebar-nav a');arning</h4>
+            
+            navLinks.forEach(link => {a-users"></i> 38 Students</span>
+                if (link.getAttribute('href') === currentPage) {         <span><i class="fas fa-star"></i> 4.9/5.0</span>
+                    link.classList.add('active');         </div>
+                }                        <p class="course-description">
+            });ne learning techniques including supervised and unsupervised learning, neural networks, and deep learning.
+            
+            sidebarItems.forEach(item => {            <button class="btn btn-outline" style="width: 100%; justify-content: center;">
+                if (item.getAttribute('href') === currentPage) {e Details
+                    item.classList.add('active');
+                }
+            });
+        });        <!-- Course 3 -->
+    </script>
+</body>S410</div>
+</html>                    <div class="info-card">
+                        <div class="info-label">Professional Experience</div>
+                        <div class="info-value">
+                            <p><strong>Associate Professor</strong><br>Eden University (2018-Present)</p>
+                            <p><strong>Research Scientist</strong><br>Google AI (2015-2018)</p>
+                            <p><strong>Teaching Assistant</strong><br>Stanford University (2010-2015)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ClassIQ University Portal - Empowering Education Through Technology</p>
+        <p class="copyright">© 2025 ClassIQ/Presstech Industries. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Lecturer Profile specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Schedule meeting button
+            document.getElementById('schedule-meeting-btn').addEventListener('click', function() {
+                alert('Schedule meeting functionality would open here. In a real application, this would open a calendar interface.');
+            });
+
+            // Action buttons
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.querySelector('.fa-envelope')) {
+                        alert('Opening message composer...');
+                    } else if (this.querySelector('.fa-file-pdf')) {
+                        alert('Downloading CV...');
+                    } else if (this.querySelector('.fa-star')) {
+                        alert('Opening rating form...');
+                    } else if (this.querySelector('.fa-eye')) {
+                        alert('Loading course details...');
+                    }
+                });
+            });
+
+            // Theme toggle functionality
+            const themeToggle = document.getElementById('theme-toggle');
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    document.documentElement.style.setProperty('--primary', '#5a4fcf');
+                    document.documentElement.style.setProperty('--card-bg', '#1e1e2e');
+                    document.documentElement.style.setProperty('--bg', '#121212');
+                    document.documentElement.style.setProperty('--text', '#e1e1e6');
+                    document.documentElement.style.setProperty('--text-light', '#a8a8b3');
+                    document.documentElement.style.setProperty('--border', '#323238');
+                    document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.3)');
+                } else {
+                    document.documentElement.style.setProperty('--primary', '#7b68ee');
+                    document.documentElement.style.setProperty('--card-bg', '#ffffff');
+                    document.documentElement.style.setProperty('--bg', '#f0f2f5');
+                    document.documentElement.style.setProperty('--text', '#333');
+                    document.documentElement.style.setProperty('--text-light', '#7f8c8d');
+                    document.documentElement.style.setProperty('--border', '#e1e8ed');
+                    document.documentElement.style.setProperty('--shadow', 'rgba(0, 0, 0, 0.1)');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
